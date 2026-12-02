@@ -1,0 +1,96 @@
+# DragonHearts configuration.
+# All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# Only these player names may use "/dragonhearts give" (the console always can).
+# Set to an empty list [] to allow anyone with the dragonhearts.admin permission.
+give-restricted-to:
+  - Lunar
+# Everything about health is in HEARTS. 1 heart = 2 health points, and the normal bar is 10 hearts.
+default-hearts: 10          # what /dragonhearts reset puts a player back to
+dragon-heart:
+  hearts: 15                # max health (and current health) the Heart of The Dragon gives
+  # When a holder dies they drop a fragment, lose this many hearts for good, and keep the Heart.
+  death-penalty-hearts: 1
+  min-hearts: 1             # a holder never drops below this many hearts
+  # false = the fragment drops on ANY death. true = only when another player kills them.
+  fragment-requires-player-killer: false
+innocent-heart:
+  add-hearts: 1             # hearts gained per Heart of the innocent
+  max-hearts-cap: 20        # the most hearts it can take someone to
+  start-interval-ticks: 24 # ticks between the first two heartbeats
+  step-ticks: 2            # each heartbeat comes this many ticks sooner
+  min-interval-ticks: 4    # fastest heartbeat gap
+fragment:
+  cooldown-seconds: 3
+realm:
+  world-name: dragon_realm
+  platform-radius: 10      # keep this at 24 or below
+  # true = the fragment can't be used to enter. Better to change it with /dragonhearts realm lock|unlock.
+  locked: false
+wisp:
+  size: 4.0                # diameter of the Wisp in the Dragon Realm, in blocks
+  player-size: 2.5         # diameter of the spirit body when a player is the Wisp
+  view-distance: 32.0      # players farther away than this don't get the particles
+  particle-interval-ticks: 4   # lower = smoother but more particles sent (4 is a good balance)
+  particle-spacing: 0.18   # blocks between dots on the spiral and ring (bigger = more spaced out)
+  particle-size: 1.0       # multiplier for how big each particle is (smaller = finer lines)
+  outer-ring: true         # the white circle around the Wisp
+  fragment-line: "...A piece of a soul. What do you want with it?"
+  dialogue:                # what the realm Wisp says when you right-click it (plain text)
+    - "...You carry a piece of someone's soul."
+    - "The Egg remembers every heart it has taken."
+    - "Come back when you know what you want from me."
+# How the Wisp's words appear above the hotbar (purple to light purple, one letter at a time).
+speech:
+  ticks-per-letter: 2      # 2 = 10 letters a second, 0 = all at once
+  hold-ticks: 80           # how long the finished text stays up
+  chunk-hold-ticks: 30     # pause between lines of a long message
+  max-line-length: 60      # long messages are split into lines of at most this many characters
+# Optional: send the resource pack to players on join.
+resource-pack:
+  url: ""
+  sha1: ""
+  force: false
+items:
+  dragon_heart:
+    material: HEART_OF_THE_SEA
+    name: "<!italic><light_purple>The Heart of The Dragon"
+    lore:
+      - "<italic><light_purple>It's split in half."
+    vanishing-curse: false
+    hide-enchants: true
+    glint: true
+    unstackable: true
+    tooltip-style: "dragonhearts:dragon_heart"
+  fragment:
+    material: AMETHYST_SHARD
+    name: "<!italic><light_purple>A fragment of something tainted.."
+    lore:
+      - "<italic><light_purple>A part of ones soul, now ripped out."
+    vanishing-curse: true
+    hide-enchants: true
+    glint: false
+    unstackable: true
+    tooltip-style: "dragonhearts:fragment"
+  innocent_heart:
+    material: GHAST_TEAR
+    name: "<!italic><red>Heart of the innocent."
+    lore:
+      - "<italic><red>The Egg roars within you, ripping out your victims heart."
+      - "<italic><red>You feel drawn towards eating it..."
+    vanishing-curse: false
+    hide-enchants: true
+    glint: true
+    unstackable: false
+    tooltip-style: "dragonhearts:innocent_heart"
+messages:
+  dragon-heart-use: "<light_purple>The Heart becomes a part of you."
+  dragon-heart-already: "<gray>The Heart is already a part of you."
+  innocent-use: "<light_purple>The Egg consumes heart, a part of it being restored."
+  innocent-capped: "<gray>Nothing more of you can be restored."
+  realm-enter: "<dark_purple>The air grows heavy as the Dragon Realm swallows you..."
+  realm-leave: "<gray>The realm lets you go."
+  realm-unavailable: "<red>The Dragon Realm is not available right now."
+  innocent-needs-heart: "<gray>The Egg does not stir. Only one who carries the Heart of The Dragon can use this."
+  dragon-death: "<dark_purple>The Heart of The Dragon takes a piece of you..."
+  realm-locked: "<dark_purple>The Dragon Realm is sealed."
+  no-permission: "<red>You can't do that."
