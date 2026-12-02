@@ -1,0 +1,15 @@
+name: DragonHearts
+version: '${project.version}'
+main: dev.dragonhearts.DragonHeartsPlugin
+api-version: '1.21'
+description: Heart of The Dragon, A fragment of something tainted.., Heart of the innocent and the Dragon Realm.
+commands:
+  dragonhearts:
+    description: DragonHearts admin command
+    usage: /<command> <give|reload|realm|reset>
+    aliases: [dh]
+    permission: dragonhearts.admin
+permissions:
+  dragonhearts.admin:
+    description: Use /dragonhearts
+    default: op
